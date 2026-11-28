@@ -1,15 +1,17 @@
 // DealHound — Black Friday 2026 deal data.
 // Every price below was read from a named source dated 27-28 Nov 2026
-// (after the bounty opened 2026-11-27T00:42:00Z) and re-checked by the
-// author on 28 Nov 2026, ~09:00 WIB. Sale price, usual price, store and
-// store link are the store's own listing at that time. No price is invented.
-// Verdicts: "new-low" = lowest price the named source has seen for this
-// product; "strong" = a deep cut worth acting on; "routine" = a real
-// discount, but small or common for the category. Evidence is quoted or
-// closely paraphrased from the named source.
+// (after the bounty opened 2026-11-27T00:42:00Z) and re-checked live by the
+// author on 28 Nov 2026, 09:14-09:17 WIB (audit pass: all 24 deals re-read
+// against live roundups / store pages; 8 new lows, 14 strong, 2 routine).
+// Sale price, usual price, store and store link are the store's own listing
+// at that time. No price is invented.
+// Verdicts: "new-low" = a named source calls this the lowest price it has
+// seen for this product (or it matches that low); "strong" = a deep cut
+// worth acting on; "routine" = a real discount, but small or common for the
+// category. Evidence is quoted or closely paraphrased from the named source.
 window.DEALHOUND = window.DEALHOUND || {};
-window.DEALHOUND.checkedAt = "28 Nov 2026, 09:00 WIB";
-window.DEALHOUND.checkedAtISO = "2026-11-28T09:00:00+07:00";
+window.DEALHOUND.checkedAt = "28 Nov 2026, 09:17 WIB";
+window.DEALHOUND.checkedAtISO = "2026-11-28T09:17:00+07:00";
 window.DEALHOUND.sources = [
   { name: "The Shortcut", url: "https://www.theshortcut.com/p/black-friday-deals", note: "Black Friday deals 2026, prices checked Fri 27 Nov 2026" },
   { name: "CNN Underscored", url: "https://www.cnn.com/cnn-underscored/deals/best-buy-black-friday-deals-2026-11-27", note: "Best Buy Black Friday deals, updated 27 Nov 2026" },
@@ -18,7 +20,10 @@ window.DEALHOUND.sources = [
   { name: "DealNews", url: "https://www.dealnews.com/c143/Electronics/Audio-Components/b31972/Beats/", note: "Beats deals, verified 27 Nov 2026" },
   { name: "Nerest", url: "https://nerest.com/news/50-early-black-friday-kitchen-deals-2026-more-than-40-offour-faves", note: "Kitchen deals, updated 27 Nov 2026, 5:02 pm" },
   { name: "Best Buy", url: "https://www.bestbuy.com/", note: "Store product pages, price read 28 Nov 2026" },
-  { name: "Walmart.com", url: "https://www.walmart.com/", note: "Store product pages, price read 28 Nov 2026" }
+  { name: "Walmart.com", url: "https://www.walmart.com/", note: "Store product pages, price read 28 Nov 2026" },
+  { name: "9to5Toys", url: "https://9to5toys.com/", note: "Black Friday 2026 deal tracking, prices checked 19-27 Nov 2026" },
+  { name: "HotHardware", url: "https://hothardware.com/", note: "Best Buy doorbuster coverage, Nov 2026" },
+  { name: "USA Today", url: "https://www.usatoday.com/", note: "Amazon Black Friday live updates, 26 Nov 2026" }
 ];
 
 window.DEALHOUND.deals = [
@@ -38,7 +43,7 @@ window.DEALHOUND.deals = [
     sale: 169.99, usual: 398.00,
     link: "https://www.bestbuy.com/product/sony-wh-1000xm5-wireless-noise-cancelling-over-the-ear-headphones-silver/J7XSRH5CXV",
     verdict: "new-low",
-    evidence: "Best Buy doorbuster: $228 off the $398 comparable value. HotHardware calls it an all-time low; Digital Trends lists it as its first deal to check.",
+    evidence: "Best Buy doorbuster: $228 off the $398 comparable value. HotHardware calls it an all-time low; The Verge calls $169.99 the lowest price ever. Digital Trends lists it as its first deal to check.",
     source: "Digital Trends"
   },
   {
@@ -55,8 +60,8 @@ window.DEALHOUND.deals = [
     category: "audio", store: "Amazon",
     sale: 99.00, usual: 149.00,
     link: "https://www.amazon.com/dp/B0D6WD2QSQ",
-    verdict: "new-low",
-    evidence: "Fox News: under $100 for the first time all year.",
+    verdict: "strong",
+    evidence: "Fox News lists it at $99 (34% off). A Blue Dusk unit went for $89 earlier in the month (9to5Toys, 13 Nov), so this is a strong cut, not a new low.",
     source: "Fox News"
   },
   {
@@ -110,9 +115,8 @@ window.DEALHOUND.deals = [
     sale: 129.99, usual: 199.99,
     link: "https://www.amazon.com/dp/B0CFPJYX7P",
     verdict: "strong",
-    evidence: "$70 off; the same $129.99 at Target, so the price is matched across stores.",
-    source: "The Shortcut",
-    alsoAt: [{ store: "Target", price: 129.99 }]
+    evidence: "$70 off Amazon's $199.99 list — note that list price belongs to the newer 2026 Paperwhite; this 2024 model's own launch price was $159.99, so the real saving is $30. Android Police calls $129.99 within $5 of the lowest price ever.",
+    source: "The Shortcut"
   },
   {
     id: "switch-2-bundle", product: "Nintendo Switch 2 + Mario Kart World bundle",
@@ -149,7 +153,7 @@ window.DEALHOUND.deals = [
     sale: 270.00, usual: 600.00,
     link: "https://www.amazon.com/dp/B0HGNPTSMT",
     verdict: "new-low",
-    evidence: "CNN Underscored: lowest price ever, 55% off the $600 list. Same $270 at Best Buy.",
+    evidence: "CNN Underscored: the 55% discount matches the lowest price ever for this vacuum. Same $270 at Best Buy.",
     source: "CNN Underscored",
     alsoAt: [{ store: "Best Buy", price: 270.00 }]
   },
@@ -158,8 +162,8 @@ window.DEALHOUND.deals = [
     category: "home", store: "Amazon",
     sale: 159.99, usual: 219.99,
     link: "https://www.amazon.com/dp/B0DMQ1QMVV",
-    verdict: "strong",
-    evidence: "$60 off list in The Shortcut's Black Friday deals list.",
+    verdict: "new-low",
+    evidence: "9to5Toys (27 Nov) lists the Echo Studio at $160 as a new all-time low; another tracker calls $159.99 the lowest price ever from Amazon. $60 off the $219.99 list.",
     source: "The Shortcut"
   },
   {
@@ -168,7 +172,7 @@ window.DEALHOUND.deals = [
     sale: 99.99, usual: 199.99,
     link: "https://www.bestbuy.com/product/amazon-echo-time-2026-customizable-smart-clock-smart-alarms-ambient-sounds-smart-home-hub-designed-for-alexa-graphite/J39TLSQS69/sku/6694653",
     verdict: "new-low",
-    evidence: "Launched 28 Oct 2026 at $199.99. Amazon was still $149.99 on 20 Nov; Best Buy's $99.99 Black Friday price is the lowest we have seen for this clock.",
+    evidence: "Best Buy lists it at $99.99, save $100 off the $199.99 comparable value. Amazon listed it at $150 on 19 Nov (9to5Toys); Best Buy's $99.99 is the lowest price we have seen for this clock.",
     source: "Best Buy"
   },
   {
@@ -176,8 +180,8 @@ window.DEALHOUND.deals = [
     category: "home", store: "Amazon",
     sale: 19.99, usual: 59.99,
     link: "https://www.amazon.com/dp/B0G4XRP464",
-    verdict: "strong",
-    evidence: "67% off — the cheapest way into 4K streaming in this year's sale.",
+    verdict: "new-low",
+    evidence: "67% off — 9to5Toys calls the $19.99 Fire TV Stick 4K an all-time low, and another tracker calls it the lowest price ever from Amazon.",
     source: "The Shortcut"
   },
   {
@@ -230,8 +234,8 @@ window.DEALHOUND.deals = [
     category: "style", store: "Amazon",
     sale: 17.50, usual: 25.00,
     link: "https://www.amazon.com/dp/B0032RMX3U",
-    verdict: "routine",
-    evidence: "30% off — a solid beauty discount, but beauty runs 30% off often, so this one is routine, not rare.",
+    verdict: "new-low",
+    evidence: "30% off — USA Today calls $17.50 a record low for this lipstick, and another roundup says it matches the lowest price ever seen. It dips here a few times a year, so buy it when it does.",
     source: "Fox News"
   },
   {

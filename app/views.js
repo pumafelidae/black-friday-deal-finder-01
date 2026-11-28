@@ -34,14 +34,16 @@
   }
 
   function card(d) {
-    return '<article class="card" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.product) + ', ' + money(d.sale) + ' at ' + esc(d.store) + '">' +
+    var low = d.verdict === "new-low" ? " is-new-low" : "";
+    return '<article class="card' + low + '" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.product) + ', ' + money(d.sale) + ' at ' + esc(d.store) + '">' +
       '<div class="row"><span class="tile">' + (ICONS[d.category] || ICONS.home) + '</span>' +
       '<h3>' + esc(d.product) + '</h3></div>' +
       '<div class="meta">' + esc(CATEGORIES[d.category]) + ' &middot; ' + esc(d.store) + '</div>' +
       '<div class="prices"><span class="sale">' + money(d.sale) + '</span>' +
       '<span class="usual">' + money(d.usual) + '</span>' +
       '<span class="off">-' + pct(d) + '%</span></div>' +
-      '<span class="verdict ' + esc(d.verdict) + '">' + esc(VERDICTS[d.verdict]) + '</span>' +
+      '<div class="save">You save ' + money(d.usual - d.sale) + '</div>' +
+      '<div class="badges"><span class="verdict ' + esc(d.verdict) + '">' + esc(VERDICTS[d.verdict]) + '</span></div>' +
       '<p class="evidence">' + esc(d.evidence) + '</p>' +
       '<a class="store-link" href="' + esc(d.link) + '" target="_blank" rel="noopener">View at ' + esc(d.store) + ' &rarr;</a>' +
       '</article>';
@@ -63,9 +65,9 @@
       '<span class="usual">' + money(d.usual) + '</span>' +
       '<span class="off">-' + pct(d) + '%</span>' +
       '<span class="verdict ' + esc(d.verdict) + '">' + esc(VERDICTS[d.verdict]) + '</span></div>' +
+      '<p class="bigsave">You save ' + money(d.usual - d.sale) + ' off the usual price of ' + money(d.usual) + '.</p>' +
       '<dl>' +
       '<dt>Why this verdict</dt><dd>' + esc(d.evidence) + '</dd>' +
-      '<dt>You save</dt><dd>' + money(d.usual - d.sale) + ' off the usual price of ' + money(d.usual) + '.</dd>' +
       '<dt>Price checked</dt><dd>' + esc(checkedAt) + ' — prices change; the store page is the final word.</dd>' +
       '<dt>Source</dt><dd>' + esc(d.source) + '</dd>' +
       '</dl>' +
