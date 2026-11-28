@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound — Black Friday 2026: 24 checked deals, ranked honestly</title>
+<meta name="description" content="Black Friday 2026 deals that were actually checked: real prices from Amazon, Best Buy and Walmart, with an honest verdict on whether each one is really a deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <span>Black Friday 2026 <span class="dot">&middot;</span> Sale runs through Cyber Monday, 30 Nov</span>
+  <span>Prices checked <b id="checked-at">28 Nov 2026</b></span>
+</div>
+<div class="wrap">
+  <header class="masthead">
+    <h1>Deal<span class="hound">Hound</span></h1>
+    <p class="tagline">Black Friday deals, sniffed out and checked by hand. Every price below was read from the store or a named deals source on 27&ndash;28 Nov 2026 — and every deal carries an honest verdict: a real new low, a strong cut, or a routine sale.</p>
+    <p class="dateline">Friday 28 November 2026 <b>&middot;</b> Amazon &middot; Best Buy &middot; Walmart</p>
+  </header>
+
+  <section class="stats" aria-label="Sale at a glance">
+    <div class="stat"><div class="num" id="stat-deals">24</div><div class="lbl">Deals checked</div></div>
+    <div class="stat"><div class="num" id="stat-avg">—</div><div class="lbl">Average discount</div></div>
+    <div class="stat"><div class="num" id="stat-saved">—</div><div class="lbl">Total savings if you bought one of each</div></div>
+    <div class="stat"><div class="num" id="stat-lows">—</div><div class="lbl">New all-time lows</div></div>
+  </section>
+
+  <section class="compare" aria-label="Same product, different stores">
+    <h2>Same product, different stores</h2>
+    <p><b>AirPods Pro 3:</b> $149 at Amazon and Walmart, $149.99 at Target — the same deal everywhere, so buy where pickup is easiest.</p>
+    <p><b>Echo Time:</b> $99.99 at Best Buy vs $149.99 at Amazon (20 Nov) — Best Buy is $50 cheaper for the same clock.</p>
+    <p><b>Meta Quest 3S:</b> $297 at Walmart and Amazon alike — no store wins on price, but Walmart's bundle includes the GOLF+ pack.</p>
+  </section>
+
+  <div class="filters" id="filters">
+    <input type="search" id="search" placeholder="Search deals — try &quot;headphones&quot; or &quot;dyson&quot;" aria-label="Search deals">
+    <div class="chips" role="group" aria-label="Category">
+      <button type="button" class="chip" data-cat="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-cat="audio" aria-pressed="false">Audio</button>
+      <button type="button" class="chip" data-cat="tv" aria-pressed="false">TVs</button>
+      <button type="button" class="chip" data-cat="computing" aria-pressed="false">Computing</button>
+      <button type="button" class="chip" data-cat="gaming" aria-pressed="false">Gaming</button>
+      <button type="button" class="chip" data-cat="home" aria-pressed="false">Home</button>
+      <button type="button" class="chip" data-cat="kitchen" aria-pressed="false">Kitchen</button>
+      <button type="button" class="chip" data-cat="style" aria-pressed="false">Style &amp; Travel</button>
+    </div>
+    <select id="store" aria-label="Filter by store">
+      <option value="all">All stores</option>
+    </select>
+    <select id="verdict" aria-label="Filter by verdict">
+      <option value="all">Any verdict</option>
+      <option value="new-low">New low only</option>
+      <option value="strong">Strong deals</option>
+      <option value="routine">Routine sales</option>
+    </select>
+    <select id="minoff" aria-label="Minimum discount">
+      <option value="0">Any discount</option>
+      <option value="30">30% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+    <select id="sort" aria-label="Sort deals">
+      <option value="discount">Biggest discount</option>
+      <option value="saving">Biggest saving ($)</option>
+      <option value="priceAsc">Lowest price</option>
+      <option value="priceDesc">Highest price</option>
+      <option value="name">Name A–Z</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div id="detail-host"></div>
+  <main class="grid" id="grid" aria-live="polite"></main>
+
+  <section class="method" aria-label="How prices were checked">
+    <h2>How we checked</h2>
+    <p>Every deal on this page was verified against a real listing before it was published. We do not guess prices, and we do not list a deal we could not confirm.</p>
+    <ul>
+      <li><b>Sale price and usual price</b> are the store's own figures at the time of checking: the "usual" price is the store's list or comparable value, and the discount is computed from those two numbers.</li>
+      <li><b>Verdicts are honest.</b> "New low" means the named source says this is the lowest price it has seen for the product. "Strong deal" means a deep cut worth acting on. "Routine sale" means a real discount that is small or common for the category — the Switch 2 bundle is 9% off, and we say so, even though the game rides free.</li>
+      <li><b>Checked 28 Nov 2026, 09:00 WIB.</b> Prices change and stock runs out; the store page is the final word. If a price has moved since we checked, the store link will show the current price.</li>
+      <li><b>Sources:</b> The Shortcut, CNN Underscored, Fox News, Digital Trends, DealNews, Nerest, and the Best Buy and Walmart product pages themselves. Full source list lives in the data file.</li>
+    </ul>
+  </section>
+  <footer class="foot">
+    DealHound is an independent deal finder. Prices and availability change; verify at the store before buying. Store names and product names belong to their owners. Built for the make.fun Black Friday deal finder bounty.
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="views.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
