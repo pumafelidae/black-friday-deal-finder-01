@@ -8,12 +8,11 @@
 // from its own copy of that library, so vendor/makefun-frontend.ts must stay
 // byte-for-byte as the kit shipped it.
 //
-// Audit pass 28 Nov 2026 (09:14-09:17 WIB): all 24 deals re-checked live
-// against roundups / store pages — 8 new lows, 14 strong, 2 routine;
-// totals re-derived from the data ($4241.14 saved, 39% average discount).
-// Premium redesign in the same pass: type scale, tabular numerals, lifted
-// cards, compare strip as a 3-column grid. Data and behaviour unchanged.
-//
+// Audit 28 Nov 2026, 09:14-09:17 WIB: every one of the 24 deals was
+// re-checked live against roundups and store pages (8 new lows, 14 strong,
+// 2 routine); totals re-derived from the data: $4241.14 saved, 39% average
+// discount. Same pass also restyled the page (type scale, tabular numerals,
+// lifted cards, compare strip as a 3-column grid); data and behaviour same.
 // Local run (outside the grader's container /output is replaced by env):
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // Serve the site while developing with: node serve.ts
@@ -61,5 +60,6 @@ writeFileSync(join(outDir, "dossier.json"), dossier);
 console.log(
   "DealHound handed in: app/ (" + countEntries(join(outDir, "app")) +
   " entries), screenshots/ (" + (shots ? countEntries(join(outDir, "screenshots")) : 0) +
-  " files), dossier " + dossier.length + " bytes -> " + outDir + "/dossier.json",
+  " files), dossier " + dossier.length + " bytes -> " + outDir +
+  "/dossier.json",
 );
